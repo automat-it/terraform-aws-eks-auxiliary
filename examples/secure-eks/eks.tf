@@ -268,7 +268,7 @@ module "eks" {
 
 module "iam_role_ebs_csi_addon" {
   source             = "terraform-aws-modules/iam/aws//modules/iam-role"
-  version            = "6.11.3"
+  version            = "6.12.0"
   create             = true
   oidc_provider_urls = [module.eks.oidc_provider]
   name               = "${local.basename}-ebs-csi-driver-role"
