@@ -15,10 +15,10 @@ description: Tracking chart (not deployed) pinning default chart versions for te
 dependencies:
   - name: argo-cd
     repository: https://argoproj.github.io/argo-helm
-    version: 10.20.0
+    version: 10.20.9
   - name: aws-load-balancer-controller
     repository: https://aws.github.io/eks-charts
-    version: 3.7.0
+    version: 3.7.1
   - name: cluster-autoscaler
     repository: https://kubernetes.github.io/autoscaler
     version: "9.59.0"
@@ -30,7 +30,7 @@ dependencies:
     version: 2.15.0
   - name: karpenter
     repository: oci://public.ecr.aws/karpenter
-    version: 1.15.3
+    version: 1.15.4
   - name: keda
     repository: https://kedacore.github.io/charts
     version: 2.21.1
