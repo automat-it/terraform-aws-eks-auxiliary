@@ -86,8 +86,7 @@ locals {
             "autoscaling:UpdateAutoScalingGroup",
             "autoscaling:TerminateInstanceInAutoScalingGroup",
             "autoscaling:DeleteScheduledAction",
-            "autoscaling:PutScheduledUpdateGroupAction",
-            "eks:DescribeNodegroup"
+            "autoscaling:PutScheduledUpdateGroupAction"
           ],
           "Resource": "arn:aws:autoscaling:${var.aws_region}:${var.account_id}:autoScalingGroup:*:autoScalingGroupName/*",
           "Condition": {
@@ -96,6 +95,11 @@ locals {
               "aws:ResourceTag/kubernetes.io/cluster/${var.cluster_name}": "owned"
             }
           }
+        },
+        {
+          "Effect": "Allow",
+          "Action": "eks:DescribeNodegroup",
+          "Resource": "arn:aws:eks:${var.aws_region}:${var.account_id}:nodegroup/${var.cluster_name}/*/*"
         }
       ]
     }
